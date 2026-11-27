@@ -32,6 +32,8 @@ type Driver = {
   place_of_birth: string | null;
   headshot_url: string | null;
   notes: string | null;
+  f1_debut_year: number | null;
+  f1_status: string | null;
 };
 
 type CareerViewRow = {
@@ -216,7 +218,7 @@ export default async function DriverPage({ params }: PageProps) {
 
   const { data: driverData } = await supabase
     .from("drivers")
-    .select("id, slug, full_name, date_of_birth, nationality, place_of_birth, headshot_url, notes")
+    .select("id, slug, full_name, date_of_birth, nationality, place_of_birth, headshot_url, notes, f1_debut_year, f1_status")
     .eq("slug", slug)
     .maybeSingle();
   const driver = driverData as unknown as Driver | null;
@@ -751,8 +753,26 @@ export default async function DriverPage({ params }: PageProps) {
                 Place of birth: {driver.place_of_birth ?? "—"}
               </p>
 
-              {(champBadges.length > 0 || memberships.length > 0) && (
+              {(champBadges.length > 0 || memberships.length > 0 || driver.f1_debut_year !== null) && (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
+                  {driver.f1_debut_year !== null && (
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        letterSpacing: "0.06em",
+                        background: "#dc26261f",
+                        color: "#dc2626",
+                        border: "1px solid #dc262644",
+                        borderRadius: 999,
+                        padding: "4px 10px",
+                      }}
+                    >
+                      {driver.f1_status === "active"
+                        ? `🏁 FORMULA 1 · SINCE ${driver.f1_debut_year}`
+                        : `🏁 F1 GRADUATE · DEBUT ${driver.f1_debut_year}`}
+                    </span>
+                  )}
                   {champBadges.map((b) => (
                     <span
                       key={`title-${b.key}`}
