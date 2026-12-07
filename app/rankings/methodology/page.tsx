@@ -95,7 +95,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "Formula Regional Japanese", span: "2020-2026", weight: "0.45" },
   { name: "Formula Regional Americas", span: "2018-2026", weight: "0.45" },
   { name: "Formula Regional Middle East", span: "2023-2026", weight: "0.45 (2026: 0.15)" },
-  { name: "Formula Regional Oceania / TRS", span: "2018-2021, 2023-2026", weight: "0.25 / 0.45 / 0.15" },
+  { name: "Formula Regional Oceania / TRS", span: "2015-2021, 2023-2026", weight: "0.25 / 0.45 / 0.15" },
   { name: "Italian F4", span: "2014-2026", weight: "0.30" },
   { name: "British F4", span: "2015-2026", weight: "0.30" },
   { name: "Spanish F4", span: "2016-2026", weight: "0.30" },
@@ -210,7 +210,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,199 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,221 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (397 drivers
@@ -221,7 +221,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 129 ladder seasons ingested on the site
+          The index covers exactly the 132 ladder seasons ingested on the site
           today, across 14 championships. Results in any other series never
           affect it.
         </p>
@@ -313,10 +313,9 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             items; more 2026 evidence will confirm or correct them.
           </li>
           <li style={li}>
-            <strong>Out-of-scope series.</strong> Eurocup-3, F4 UAE, Japanese F4
-            and the pre-2018 Toyota Racing Series seasons are in the database
-            but outside the index scope, so they neither help nor hurt a
-            rating until the scope is extended.
+            <strong>Out-of-scope series.</strong> Eurocup-3, F4 UAE and Japanese F4
+            are in the database but outside the index scope, so they neither
+            help nor hurt a rating until the scope is extended.
           </li>
           <li style={li}>
             <strong>Cameos are shrunk, not trusted.</strong> One-race
@@ -342,8 +341,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
           The index ships with a 48-check verification grid that runs against
-          the live database: scope census (129 seasons, 14 championships), 3,831
-          driver-season rows, 48,602 percentile race rows, 1,199 eligible
+          the live database: scope census (132 seasons, 14 championships), 3,892
+          driver-season rows, 49,381 percentile race rows, 1,221 eligible
           drivers, and every headline board position cross-checked against the
           locked Python reference model. The current deployment passed all 48
           checks.
