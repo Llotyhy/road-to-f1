@@ -212,7 +212,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,348 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,346 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (397 drivers
@@ -297,10 +297,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         </p>
         <p style={p}>
           The companion F1-chance model, built on the same percentile core,
-          placed <strong>21 of the 29</strong> drivers who went on to race in
-          Formula 1 inside its top 30 at the time (6 of 9 at end-2021, 7 of 11
-          at end-2022, 8 of 9 at end-2023). The index itself, ranked by rating,
-          caught 16 of them in its top 15 and 21 in its top 30 across the same
+          placed <strong>18 of the 26</strong> drivers who went on to race in
+          Formula 1 inside its top 30 at the time (5 of 8 at end-2021, 6 of 10
+          at end-2022, 7 of 8 at end-2023). The index itself, ranked by rating,
+          caught 15 of them in its top 15 and 19 in its top 30 across the same
           windows, the best of all 27 swept configurations.
         </p>
         <p style={p}>
@@ -353,12 +353,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 56-check verification grid that runs against
+          The index ships with a 58-check verification grid that runs against
           the live database: scope census (148 seasons, 16 championships),
-          4,406 driver-season rows, 56,786 percentile race rows, 1,348
+          4,406 driver-season rows, 56,786 percentile race rows, 1,346
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 56 checks.
+          passed all 58 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
