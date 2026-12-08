@@ -98,10 +98,12 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "Formula Regional Americas", span: "2018-2026", weight: "0.45" },
   { name: "Formula Regional Middle East", span: "2023-2026", weight: "0.45 (2026: 0.15)" },
   { name: "Formula Regional Oceania / TRS", span: "2015-2021, 2023-2026", weight: "0.25 / 0.45 / 0.15" },
+  { name: "Eurocup-3", span: "2023-2026", weight: "0.45" },
   { name: "Italian F4", span: "2014-2026", weight: "0.30" },
   { name: "British F4", span: "2015-2026", weight: "0.30" },
   { name: "Spanish F4", span: "2016-2026", weight: "0.30" },
   { name: "French F4", span: "2018-2026", weight: "0.30" },
+  { name: "ADAC Formula 4 (German)", span: "2015-2022", weight: "0.30" },
 ];
 
 export default function MethodologyPage() {
@@ -212,10 +214,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,346 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,405 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (397 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (428 drivers
           today).
         </p>
       </section>
@@ -223,8 +225,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 148 ladder seasons ingested on the site
-          today, across 16 championships. Results in any other series never
+          The index covers exactly the 160 ladder seasons ingested on the site
+          today, across 18 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -323,9 +325,9 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             items; more 2026 evidence will confirm or correct them.
           </li>
           <li style={li}>
-            <strong>Out-of-scope series.</strong> Eurocup-3, F4 UAE and Japanese F4
-            are in the database but outside the index scope, so they neither
-            help nor hurt a rating until the scope is extended.
+            <strong>Out-of-scope series.</strong> F4 UAE and Japanese F4 are in
+            the database but outside the index scope, so they neither help nor
+            hurt a rating until the scope is extended.
           </li>
           <li style={li}>
             <strong>Cameos are shrunk, not trusted.</strong> One-race
@@ -339,7 +341,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             the correct 48.4), and the December 2026 scope extension&apos;s
             verification grid caught two more splits the F3 European files had
             wired under wrong slugs (Zhou Guanyu, Alfonso Celis Jr.), now
-            merged the same way. Identity fixes change ratings, and the
+            merged the same way. The ADAC F4 / Eurocup-3 extension then caught
+            two more before its first run: Rafaël Pérard&apos;s EC3 2026
+            season was wired under a typo slug, and Mike David
+            Ortmann&apos;s 2015 Italian F4 cameo sat under his short name
+            with the wrong birth year. Identity fixes change ratings, and the
             verification grid catches them.
           </li>
           <li style={li}>
@@ -353,12 +359,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 58-check verification grid that runs against
-          the live database: scope census (148 seasons, 16 championships),
-          4,406 driver-season rows, 56,786 percentile race rows, 1,346
+          The index ships with a 62-check verification grid that runs against
+          the live database: scope census (160 seasons, 18 championships),
+          4,840 driver-season rows, 61,637 percentile race rows, 1,405
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 58 checks.
+          passed all 62 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
