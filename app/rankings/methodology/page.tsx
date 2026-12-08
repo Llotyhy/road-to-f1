@@ -90,6 +90,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "F2 / GP2 Series", span: "2005-2026", weight: "1.00" },
   { name: "FIA F3", span: "2019-2026", weight: "0.75" },
   { name: "FIA F3 European", span: "2012-2018", weight: "0.75" },
+  { name: "GP3 Series", span: "2010-2018", weight: "0.75" },
   { name: "Formula Regional European (FRECA)", span: "2019-2026", weight: "0.625" },
   { name: "Super Formula", span: "2013-2026", weight: "0.625" },
   { name: "Formula Renault Eurocup", span: "2017-2020", weight: "0.45" },
@@ -170,7 +171,7 @@ export default function MethodologyPage() {
           <strong>Year-in-class multiplier</strong> rewards fast progression:
           1.08 for a rookie season in the class, then 0.92, 0.83, 0.75, 0.68,
           0.62 and 0.58 from the seventh season on. Classes merge series into
-          five groups (F2+GP2, F3 and F3 European, all Formula Regional series,
+          five groups (F2+GP2, F3 + F3 European + GP3, all Formula Regional series,
           all F4s, and Super Formula alone), so switching series within a group does not
           reset the clock.
         </p>
@@ -211,7 +212,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,279 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,348 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (397 drivers
@@ -222,8 +223,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 139 ladder seasons ingested on the site
-          today, across 15 championships. Results in any other series never
+          The index covers exactly the 148 ladder seasons ingested on the site
+          today, across 16 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -255,7 +256,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           shares FIA F3&apos;s tier weight and class group: it was the top F3
           series of its era and FIA F3&apos;s direct predecessor, so a 2018
           European campaign and a 2019 F3 campaign count as back-to-back years
-          in the same class.
+          in the same class. The GP3 Series (2010-2018) sits in the same class
+          and tier for the same reason: it became FIA F3 in 2019, and drivers
+          who moved from F3 European to GP3 (or back) are treated as staying
+          within one class.
         </p>
       </section>
 
@@ -293,8 +297,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         </p>
         <p style={p}>
           The companion F1-chance model, built on the same percentile core,
-          placed <strong>22 of the 29</strong> drivers who went on to race in
-          Formula 1 inside its top 30 at the time (7 of 9 at end-2021, 7 of 11
+          placed <strong>21 of the 29</strong> drivers who went on to race in
+          Formula 1 inside its top 30 at the time (6 of 9 at end-2021, 7 of 11
           at end-2022, 8 of 9 at end-2023). The index itself, ranked by rating,
           caught 16 of them in its top 15 and 21 in its top 30 across the same
           windows, the best of all 27 swept configurations.
@@ -340,7 +344,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           </li>
           <li style={li}>
             <strong>It rates the ladder, not F1.</strong> Success in Formula 1
-            itself, and everything outside the 14 scoped championships, is
+            itself, and everything outside the 16 scoped championships, is
             outside what this number can see.
           </li>
         </ul>
@@ -349,12 +353,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 53-check verification grid that runs against
-          the live database: scope census (139 seasons, 15 championships),
-          4,128 driver-season rows, 53,674 percentile race rows, 1,279
+          The index ships with a 56-check verification grid that runs against
+          the live database: scope census (148 seasons, 16 championships),
+          4,406 driver-season rows, 56,786 percentile race rows, 1,348
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 53 checks.
+          passed all 56 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
