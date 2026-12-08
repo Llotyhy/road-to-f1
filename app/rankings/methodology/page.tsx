@@ -139,7 +139,7 @@ export default function MethodologyPage() {
         <p style={p}>
           The scale is centered on 100: an F1-calibre season at the top of the
           ladder rates near 100 at its best. The all-time board tops out at 101.6
-          (Lewis Hamilton, GP2 2006), and today&apos;s active leader sits at 68.9.
+          (Lewis Hamilton, GP2 2006), and today&apos;s active leader sits at 68.8.
         </p>
       </section>
 
@@ -214,7 +214,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,405 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,404 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (428 drivers
@@ -279,9 +279,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           Each configuration was scored on the leakage-free backtests described
           below: how many eventual F1 drivers it caught in its top 15 and top
           30, and where it ranked the ones it missed. The winner (slope 0.10,
-          K = 4, decay 0.35) led the grid on combined catches and mean rank,
-          and was the only configuration to place six future F1 drivers in
-          its end-2023 top 15. The sweep also showed where the knobs do not matter: the
+          K = 4, decay 0.35) tied for the grid&apos;s most top-15 catches and
+          had its best mean rank of the missed drivers; its six future F1
+          drivers in the end-2022 top 15 were as many as any configuration
+          managed at any cutoff. The sweep also showed where the knobs do not matter: the
           all-time top 25 holds the same 25 names for K = 4 and K = 8 (rank
           correlation 0.99); K only changes how generously thin careers are treated, which
           is why the smaller K won on prediction.
@@ -302,8 +303,9 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           placed <strong>18 of the 26</strong> drivers who went on to race in
           Formula 1 inside its top 30 at the time (5 of 8 at end-2021, 6 of 10
           at end-2022, 7 of 8 at end-2023). The index itself, ranked by rating,
-          caught 15 of them in its top 15 and 19 in its top 30 across the same
-          windows, the best of all 27 swept configurations.
+          caught 14 in its top 15 and 18 in its top 30 across the same
+          windows, the best of all 27 swept configurations on top-15 catches
+          and mean rank.
         </p>
         <p style={p}>
           The misses are instructive, not embarrassing: they are almost all
@@ -350,7 +352,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           </li>
           <li style={li}>
             <strong>It rates the ladder, not F1.</strong> Success in Formula 1
-            itself, and everything outside the 16 scoped championships, is
+            itself, and everything outside the 18 scoped championships, is
             outside what this number can see.
           </li>
         </ul>
@@ -361,7 +363,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <p style={p}>
           The index ships with a 62-check verification grid that runs against
           the live database: scope census (160 seasons, 18 championships),
-          4,840 driver-season rows, 61,637 percentile race rows, 1,405
+          4,840 driver-season rows, 61,637 percentile race rows, 1,404
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
           passed all 62 checks.
