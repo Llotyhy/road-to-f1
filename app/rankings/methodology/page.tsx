@@ -89,7 +89,7 @@ const formula = {
 const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "F2 / GP2 Series", span: "2005-2026", weight: "1.00" },
   { name: "FIA F3", span: "2019-2026", weight: "0.75" },
-  { name: "FIA F3 European", span: "2012-2018", weight: "0.75" },
+  { name: "FIA F3 European", span: "2003-2018", weight: "0.75" },
   { name: "GP3 Series", span: "2010-2018", weight: "0.75" },
   { name: "Formula Regional European (FRECA)", span: "2019-2026", weight: "0.625" },
   { name: "Super Formula", span: "2013-2026", weight: "0.625" },
@@ -138,8 +138,9 @@ export default function MethodologyPage() {
         </p>
         <p style={p}>
           The scale is centered on 100: an F1-calibre season at the top of the
-          ladder rates near 100 at its best. The all-time board tops out at 101.6
-          (Lewis Hamilton, GP2 2006), and today&apos;s active leader sits at 68.8.
+          ladder rates near 100 at its best. The all-time board tops out at 92.9
+          (Lewis Hamilton, F3 Euro 2005 and GP2 2006), and today&apos;s active
+          leader sits at 68.8.
         </p>
       </section>
 
@@ -214,7 +215,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,404 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,481 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (428 drivers
@@ -225,7 +226,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 160 ladder seasons ingested on the site
+          The index covers exactly the 169 ladder seasons ingested on the site
           today, across 18 championships. Results in any other series never
           affect it.
         </p>
@@ -254,7 +255,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           and 0.15 for 2026. FR Middle East is 0.45 except for the in-progress
           2026 season at 0.15. Super Formula is weighted on par with FRECA
           (0.625): a strong Japanese campaign is a genuine F1 pathway, but the
-          field is smaller and the data sparser. FIA F3 European (2012-2018)
+          field is smaller and the data sparser. FIA F3 European (2003-2018)
           shares FIA F3&apos;s tier weight and class group: it was the top F3
           series of its era and FIA F3&apos;s direct predecessor, so a 2018
           European campaign and a 2019 F3 campaign count as back-to-back years
@@ -300,8 +301,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         </p>
         <p style={p}>
           The companion F1-chance model, built on the same percentile core,
-          placed <strong>18 of the 26</strong> drivers who went on to race in
-          Formula 1 inside its top 30 at the time (5 of 8 at end-2021, 6 of 10
+          placed <strong>19 of the 26</strong> drivers who went on to race in
+          Formula 1 inside its top 30 at the time (6 of 8 at end-2021, 6 of 10
           at end-2022, 7 of 8 at end-2023). The index itself, ranked by rating,
           caught 14 in its top 15 and 18 in its top 30 across the same
           windows, the best of all 27 swept configurations on top-15 catches
@@ -361,12 +362,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 62-check verification grid that runs against
-          the live database: scope census (160 seasons, 18 championships),
-          4,840 driver-season rows, 61,637 percentile race rows, 1,404
+          The index ships with a 69-check verification grid that runs against
+          the live database: scope census (169 seasons, 18 championships),
+          5,118 driver-season rows, 65,064 percentile race rows, 1,481
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 62 checks.
+          passed all 69 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
