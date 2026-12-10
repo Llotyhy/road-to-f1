@@ -111,13 +111,6 @@ function flagEmoji(code: string): string {
   );
 }
 
-const PLANNED = [
-  {
-    title: "All-time winners",
-    body: "Most wins, podiums and titles across every series the site covers — from the F2 record books to the F4 charts.",
-  },
-];
-
 export default async function RankingsPage({ searchParams }: PageProps) {
   const { year } = await searchParams;
   const supabase = getSupabaseAdminClient();
@@ -629,7 +622,7 @@ export default async function RankingsPage({ searchParams }: PageProps) {
           Numbers that put the ladder in order — the Super Licence table shows who
           is closest to a Formula 1 seat, computed live from every result in the
           database, and the career ladder index rates every driver&apos;s climb in a
-          single number. More rankings are on the way.
+          single number.
         </p>
       </div>
 
@@ -957,47 +950,6 @@ export default async function RankingsPage({ searchParams }: PageProps) {
           </p>
         )}
       </section>
-
-      {/* What's coming */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: 16,
-          paddingBottom: "2rem",
-        }}
-      >
-        {PLANNED.map((r) => (
-          <div
-            key={r.title}
-            style={{
-              border: "1px dashed #1e293b",
-              borderRadius: 10,
-              padding: "1.25rem 1.25rem 1.5rem",
-              background: "#0f172a",
-            }}
-          >
-            <span
-              style={{
-                display: "inline-block",
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#f97316",
-                border: "1px solid #f97316",
-                borderRadius: 999,
-                padding: "2px 10px",
-                marginBottom: 12,
-              }}
-            >
-              Planned
-            </span>
-            <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>{r.title}</h2>
-            <p style={{ margin: 0, color: "#94a3b8", lineHeight: 1.6, fontSize: 14 }}>{r.body}</p>
-          </div>
-        ))}
-      </div>
     </main>
   );
 }
