@@ -111,6 +111,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "F4 United States", span: "2016-2026", weight: "0.30" },
   { name: "F4 UAE / UAE4", span: "2016-2026", weight: "0.30 (2025-26: 0.15)" },
   { name: "F4 Japanese", span: "2015-2026", weight: "0.30" },
+  { name: "F1 Academy", span: "2023-2026", weight: "0.25" },
 ];
 
 export default function MethodologyPage() {
@@ -222,10 +223,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,951 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,965 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (530 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (543 drivers
           today).
         </p>
       </section>
@@ -233,8 +234,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 260 ladder seasons ingested on the site
-          today, across 25 championships. Results in any other series never
+          The index covers exactly the 264 ladder seasons ingested on the site
+          today, across 26 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -267,7 +268,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           flat for its full 2015-2026 run: the championship has been
           FIA-certified continuously since its 2015 inception, so the
           Super Licence rows ingested from 2020 and the flat-anchored
-          pre-SL seasons carry the same weight. Super Formula is weighted on par with FRECA
+          pre-SL seasons carry the same weight. F1 Academy holds 0.25,
+          its FIA Super Licence ratio (10/40, first published in the
+          June-2024 edition): the 2024-26 seasons anchor on the ingested
+          Super Licence rows and the 2023 inaugural season on the same
+          flat weight. Super Formula is weighted on par with FRECA
           (0.625): a strong Japanese campaign is a genuine F1 pathway, but the
           field is smaller and the data sparser. FIA F3 European (2003-2018)
           shares FIA F3&apos;s tier weight and class group: it was the top F3
@@ -285,7 +290,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           12/40 anchor, and the 2025-26 seasons rate at the demoted-trophy
           tier. Japanese F4 (one championship, 2015-2026, no rebrand or demotion
           in the whole run) also sits in the F4 class at 0.30 flat: with it
-          the F4 family is fully ingested. The World Series by Renault / FR3.5
+          the F4 family is fully ingested. F1 Academy (2023-2026) sits
+          in its own class: it is a distinct pathway rather than a rung
+          of the open-wheel ladder, and it is fully ingested from its
+          own inception, so its rookie flags are trusted as ingested. The World Series by Renault / FR3.5
           (2005-2017) carries 0.875, its FIA Super Licence points ratio to
           GP2&apos;s 40, and sits in the F2 class: it was GP2&apos;s top-rung
           peer, and drivers who moved between the two count class years
@@ -375,9 +383,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             more 2026 evidence will confirm or correct them.
           </li>
           <li style={li}>
-            <strong>Out-of-scope series.</strong> F1 Academy is in
-            the database but outside the index scope, so it neither helps nor
-            hurts a rating until the scope is extended.
+            <strong>Out-of-scope series.</strong> Every championship
+            ingested in the database now sits inside the index scope; any
+            future championship addition stays out until it is adopted
+            with a weight and class decision.
           </li>
           <li style={li}>
             <strong>Cameos are shrunk, not trusted.</strong> One-race
@@ -414,13 +423,16 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             his full name. The F4 Japanese adoption then caught the
             twentieth: Douglas Bolger&apos;s 2026 Japanese season sat
             under his full name while his British F4 career lived under
-            the Dougie brand.
+            the Dougie brand. The F1 Academy adoption then caught the
+            twenty-first: Chiara Bättig&apos;s 2026 Silverstone wildcard sat
+            under an ae transliteration while her British F4 season lived
+            under the accent-stripped slug.
             Identity fixes change ratings, and the
             verification grid catches them.
           </li>
           <li style={li}>
             <strong>It rates the ladder, not F1.</strong> Success in Formula 1
-            itself, and everything outside the 25 scoped championships, is
+            itself, and everything outside the 26 scoped championships, is
             outside what this number can see.
           </li>
         </ul>
@@ -429,12 +441,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 124-check verification grid that runs against
-          the live database: scope census (260 seasons, 25 championships),
-          7,608 driver-season rows, 92,507 percentile race rows, 1,951
+          The index ships with a 133-check verification grid that runs against
+          the live database: scope census (264 seasons, 26 championships),
+          7,693 driver-season rows, 93,439 percentile race rows, 1,965
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 124 checks.
+          passed all 133 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
