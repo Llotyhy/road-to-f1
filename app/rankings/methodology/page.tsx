@@ -226,7 +226,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           races in scope (1,965 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (543 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (541 drivers
           today).
         </p>
       </section>
