@@ -94,6 +94,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "GP3 Series", span: "2010-2018", weight: "0.75" },
   { name: "Super Formula Lights / All-Japan F3", span: "2008-2026", weight: "0.375" },
   { name: "Euroformula Open / European F3 Open", span: "2016-2026", weight: "0.375" },
+  { name: "GB3 / BRDC British F3 / BRDC F4", span: "2013-2026", weight: "0.25" },
   { name: "Formula Regional European (FRECA)", span: "2019-2026", weight: "0.625" },
   { name: "Super Formula", span: "2013-2026", weight: "0.625" },
   { name: "Formula Renault Eurocup", span: "2017-2020", weight: "0.45" },
@@ -219,10 +220,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,748 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,819 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (465 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (478 drivers
           today).
         </p>
       </section>
@@ -230,8 +231,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 223 ladder seasons ingested on the site
-          today, across 22 championships. Results in any other series never
+          The index covers exactly the 237 ladder seasons ingested on the site
+          today, across 23 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -281,6 +282,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           F3 Open lineage, 2016-2026) carries 0.375 too: the current Super
           Licence table scores it 15/40, the same group as SF Lights and W
           Series, and it sits in the F3 class as the Spanish F3 successor.
+          GB3 (the BRDC Formula 4 2013-2015, BRDC British F3 2016-2021 and
+          GB3 Championship 2022+ lineage) carries 0.25: the current Super
+          Licence table scores its champion 10/40 (GB3 joined the table in
+          2024), and it sits in the F3 class as the British national F3
+          tier that fed FRECA and FIA F3.
           The Formula Renault Eurocup keeps its historical 0.45 for now;
           every tier weight is provisional until a planned full weight
           review across the whole ladder.
@@ -322,11 +328,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         </p>
         <p style={p}>
           The companion F1-chance model, built on the same percentile core,
-          placed <strong>17 of the 26</strong> drivers who went on to race in
-          Formula 1 inside its top 30 at the time (6 of 8 at end-2021, 5 of 10
-          at end-2022, 6 of 8 at end-2023; the Euroformula Open adoption
-          crowds the borderline with strong-looking champions who mostly
-          never reached F1, which cost the three hits the pre-EFO grid had). The index itself, ranked by rating,
+          placed <strong>15 of the 26</strong> drivers who went on to race in
+          Formula 1 inside its top 30 at the time (5 of 7 at end-2021, 5 of 10
+          at end-2022, 5 of 8 at end-2023; the Euroformula Open and GB3
+          adoptions crowd the borderline with strong-looking champions who
+          mostly never reached F1, which cost the hits the pre-EFO grid had). The index itself, ranked by rating,
           caught 13 in its top 15 and 20 in its top 30 across the same
           windows, the best of all 27 swept configurations on top-15 catches
           and mean rank.
@@ -379,13 +385,19 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             full-name slug). The SF Lights adoption audit then came back
             clean, and the Euroformula Open adoption caught the fifteenth:
             Najiy Razak&apos;s 2017 Fortec cameo sat under his full-name
-            slug while his Eurocup career lived under the short form.
+            slug while his Eurocup career lived under the short form. The
+            GB3 adoption then caught three more: Callan
+            O&apos;Keeffe&apos;s Douglas Motorsport season sat under an
+            apostrophe-folded slug, Jan Jønck&apos;s British F3 half-season
+            under an ASCII-folded one, and Nico Varrone&apos;s 2026 F2
+            season under his short name while his British F3 career lived
+            under the full form.
             Identity fixes change ratings, and the
             verification grid catches them.
           </li>
           <li style={li}>
             <strong>It rates the ladder, not F1.</strong> Success in Formula 1
-            itself, and everything outside the 22 scoped championships, is
+            itself, and everything outside the 23 scoped championships, is
             outside what this number can see.
           </li>
         </ul>
@@ -394,12 +406,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 98-check verification grid that runs against
-          the live database: scope census (223 seasons, 22 championships),
-          6,507 driver-season rows, 79,360 percentile race rows, 1,748
+          The index ships with a 110-check verification grid that runs against
+          the live database: scope census (237 seasons, 23 championships),
+          6,888 driver-season rows, 85,130 percentile race rows, 1,819
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 98 checks.
+          passed all 110 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
