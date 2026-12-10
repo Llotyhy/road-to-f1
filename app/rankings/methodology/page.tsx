@@ -88,6 +88,7 @@ const formula = {
 
 const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "F2 / GP2 Series", span: "2005-2026", weight: "1.00" },
+  { name: "World Series by Renault / FR3.5", span: "2005-2017", weight: "0.875" },
   { name: "FIA F3", span: "2019-2026", weight: "0.75" },
   { name: "FIA F3 European", span: "2003-2018", weight: "0.75" },
   { name: "GP3 Series", span: "2010-2018", weight: "0.75" },
@@ -162,8 +163,8 @@ export default function MethodologyPage() {
   × year-in-class multiplier`}</div>
         <p style={p}>
           <strong>Tier weight</strong> reflects how close the championship is to an
-          F1 seat (F2 1.00 down to F4 0.30; the full table is in the scope section
-          below).
+          F1 seat (F2 1.00, FR3.5 0.875, down to F4 0.30; the full table is in
+          the scope section below).
         </p>
         <p style={p}>
           <strong>Age multiplier</strong> rewards doing it young. Each season has a
@@ -216,7 +217,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,584 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,663 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
           debuted in Formula 1 through 2026, and who are under 27 (444 drivers
@@ -227,8 +228,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 180 ladder seasons ingested on the site
-          today, across 18 championships. Results in any other series never
+          The index covers exactly the 193 ladder seasons ingested on the site
+          today, across 19 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -265,7 +266,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           who moved from F3 European to GP3 (or back) are treated as staying
           within one class. US F4 (2016-2026) shares the F4 class and its 0.30
           weight with the other national F4s: it fed FR Americas and the
-          American junior ladder directly.
+          American junior ladder directly. The World Series by Renault / FR3.5
+          (2005-2017) carries 0.875, its FIA Super Licence points ratio to
+          GP2&apos;s 40, and sits in the F2 class: it was GP2&apos;s top-rung
+          peer, and drivers who moved between the two count class years
+          continuously.
         </p>
       </section>
 
@@ -351,7 +356,11 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             two more before its first run: Rafaël Pérard&apos;s EC3 2026
             season was wired under a typo slug, and Mike David
             Ortmann&apos;s 2015 Italian F4 cameo sat under his short name
-            with the wrong birth year. Identity fixes change ratings, and the
+            with the wrong birth year. The US F4 adoption then caught Nico
+            Christodoulou&apos;s half-careers, and the World Series backfill
+            caught three more (Edoardo Mortara&apos;s typo slug, Gregory
+            Franchi&apos;s short-form slug, and Marcos Martínez&apos;s
+            full-name slug). Identity fixes change ratings, and the
             verification grid catches them.
           </li>
           <li style={li}>
@@ -365,12 +374,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 73-check verification grid that runs against
-          the live database: scope census (180 seasons, 18 championships),
-          5,474 driver-season rows, 68,462 percentile race rows, 1,584
+          The index ships with a 82-check verification grid that runs against
+          the live database: scope census (193 seasons, 19 championships),
+          5,899 driver-season rows, 72,530 percentile race rows, 1,663
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 73 checks.
+          passed all 82 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
