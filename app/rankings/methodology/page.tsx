@@ -104,6 +104,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "Spanish F4", span: "2016-2026", weight: "0.30" },
   { name: "French F4", span: "2018-2026", weight: "0.30" },
   { name: "ADAC Formula 4 (German)", span: "2015-2022", weight: "0.30" },
+  { name: "F4 United States", span: "2016-2026", weight: "0.30" },
 ];
 
 export default function MethodologyPage() {
@@ -215,10 +216,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,481 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,584 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (428 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (444 drivers
           today).
         </p>
       </section>
@@ -226,7 +227,7 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 169 ladder seasons ingested on the site
+          The index covers exactly the 180 ladder seasons ingested on the site
           today, across 18 championships. Results in any other series never
           affect it.
         </p>
@@ -262,7 +263,9 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           in the same class. The GP3 Series (2010-2018) sits in the same class
           and tier for the same reason: it became FIA F3 in 2019, and drivers
           who moved from F3 European to GP3 (or back) are treated as staying
-          within one class.
+          within one class. US F4 (2016-2026) shares the F4 class and its 0.30
+          weight with the other national F4s: it fed FR Americas and the
+          American junior ladder directly.
         </p>
       </section>
 
@@ -362,12 +365,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 69-check verification grid that runs against
-          the live database: scope census (169 seasons, 18 championships),
-          5,118 driver-season rows, 65,064 percentile race rows, 1,481
+          The index ships with a 73-check verification grid that runs against
+          the live database: scope census (180 seasons, 18 championships),
+          5,474 driver-season rows, 68,462 percentile race rows, 1,584
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 69 checks.
+          passed all 73 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
