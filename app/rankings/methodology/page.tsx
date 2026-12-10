@@ -92,6 +92,7 @@ const SCOPE_ROWS: { name: string; span: string; weight: string }[] = [
   { name: "FIA F3", span: "2019-2026", weight: "0.75" },
   { name: "FIA F3 European", span: "2003-2018", weight: "0.75" },
   { name: "GP3 Series", span: "2010-2018", weight: "0.75" },
+  { name: "Super Formula Lights / All-Japan F3", span: "2008-2026", weight: "0.375" },
   { name: "Formula Regional European (FRECA)", span: "2019-2026", weight: "0.625" },
   { name: "Super Formula", span: "2013-2026", weight: "0.625" },
   { name: "Formula Renault Eurocup", span: "2017-2020", weight: "0.45" },
@@ -217,10 +218,10 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
         <h2 style={h2}>Who is on the boards</h2>
         <p style={p}>
           A driver becomes <strong>eligible</strong> with 10 or more classified
-          races in scope (1,663 drivers today). The <strong>all-time board</strong>{" "}
+          races in scope (1,725 drivers today). The <strong>all-time board</strong>{" "}
           ranks every eligible driver by rating. The <strong>active board</strong>{" "}
           keeps drivers whose latest scope season is 2025 or later, who have not
-          debuted in Formula 1 through 2026, and who are under 27 (444 drivers
+          debuted in Formula 1 through 2026, and who are under 27 (454 drivers
           today).
         </p>
       </section>
@@ -228,8 +229,8 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Scope</h2>
         <p style={p}>
-          The index covers exactly the 193 ladder seasons ingested on the site
-          today, across 19 championships. Results in any other series never
+          The index covers exactly the 212 ladder seasons ingested on the site
+          today, across 21 championships. Results in any other series never
           affect it.
         </p>
         <div className="r2f1-tablewrap" style={{ overflowX: "auto" }}>
@@ -270,7 +271,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           (2005-2017) carries 0.875, its FIA Super Licence points ratio to
           GP2&apos;s 40, and sits in the F2 class: it was GP2&apos;s top-rung
           peer, and drivers who moved between the two count class years
-          continuously.
+          continuously. Super Formula Lights (the All-Japan F3 Championship
+          2008-2019 and its 2020 rebrand) carries 0.375, its FIA Super Licence
+          points ratio (15/40, the 2020 revision that added Japanese F3), and
+          shares the F3 class and tier group: SF Lights to Super Formula is a
+          rung promotion, and drivers who climbed it count F3 class years
+          through their Japanese F3 seasons.
         </p>
       </section>
 
@@ -332,8 +338,9 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
           <li style={li}>
             <strong>Small-sample series.</strong> FRJC and FR Oceania fields are
             thin, so a hot streak there rates fast. Yuzuki Miura and Kiyoshi
-            Umegaki at 47.9 and 47.5 on the active board are the current watch
-            items; more 2026 evidence will confirm or correct them.
+            Umegaki are the current watch items (their FRJC hot streaks now
+            sit beside in-progress SF Lights 2026 seasons at 43.9 and 35.2);
+            more 2026 evidence will confirm or correct them.
           </li>
           <li style={li}>
             <strong>Out-of-scope series.</strong> F4 UAE and Japanese F4 are in
@@ -360,12 +367,13 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
             Christodoulou&apos;s half-careers, and the World Series backfill
             caught three more (Edoardo Mortara&apos;s typo slug, Gregory
             Franchi&apos;s short-form slug, and Marcos Martínez&apos;s
-            full-name slug). Identity fixes change ratings, and the
+            full-name slug). The SF Lights adoption audit then came back
+            clean: no fifteenth split. Identity fixes change ratings, and the
             verification grid catches them.
           </li>
           <li style={li}>
             <strong>It rates the ladder, not F1.</strong> Success in Formula 1
-            itself, and everything outside the 18 scoped championships, is
+            itself, and everything outside the 21 scoped championships, is
             outside what this number can see.
           </li>
         </ul>
@@ -374,12 +382,12 @@ career = Σ (shrunk × races) / Σ races × 100`}</div>
       <section style={card}>
         <h2 style={h2}>Verification</h2>
         <p style={p}>
-          The index ships with a 82-check verification grid that runs against
-          the live database: scope census (193 seasons, 19 championships),
-          5,899 driver-season rows, 72,530 percentile race rows, 1,663
+          The index ships with a 90-check verification grid that runs against
+          the live database: scope census (212 seasons, 21 championships),
+          6,249 driver-season rows, 76,746 percentile race rows, 1,725
           eligible drivers, and every headline board position cross-checked
           against the locked Python reference model. The current deployment
-          passed all 82 checks.
+          passed all 90 checks.
         </p>
         <p style={{ ...p, color: "#64748b", fontSize: 13.5 }}>
           Knobs locked 7 December 2026: age slope 0.10, clamps 0.75-1.30,
