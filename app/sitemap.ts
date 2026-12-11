@@ -9,7 +9,13 @@ export const dynamic = "force-dynamic";
  *  Homepage + main nav pages + every ingested championship season +
  *  academy pages + every driver profile, straight from the database.
  *  Supabase caps each query response at 1000 rows, so every table is
- *  paged through. */
+ *  paged through: including the seasons table (v5: the one query the
+ *  earlier versions left un-paged; at 1000+ seasons it would have
+ *  silently truncated with no error).
+ *  No data-layer cache: rendered fresh from the database on every
+ *  request (v4 lesson: an unstable_cache wrapper here went
+ *  permanently stale while both its revalidate and tag purge failed
+ *  live, hiding seasons that existed in the database). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, changeFrequency: "weekly", priority: 1 },
@@ -25,12 +31,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!supabase) return urls;
 
   type SeasonRow = { championship_id: string; year: number; ends_on: string | null };
-  const { data: seasons } = await supabase
-    .from("seasons")
-    .select("championship_id, year, ends_on")
-    .order("championship_id")
-    .order("year", { ascending: false });
-  for (const s of (seasons ?? []) as unknown as SeasonRow[]) {
+  const seasons: SeasonRow[] = [];
+  for (let start = 0; ; start += 1000) {
+    const { data } = await supabase
+      .from("seasons")
+      .select("championship_id, year, ends_on")
+      .order("championship_id")
+      .order("year", { ascending: false })
+      .range(start, start + 999);
+    const rows = (data ?? []) as unknown as SeasonRow[];
+    for (const s of rows) seasons.push(s);
+    if (rows.length < 1000) break;
+  }
+  for (const s of seasons) {
     urls.push({
       url: `${BASE}/championships/${s.championship_id}?year=${s.year}`,
       lastModified: s.ends_on ?? undefined,
